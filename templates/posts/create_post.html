@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="profile-page">
+  <div class="post-card">
+    <div class="auth-header">
+      <span class="eyebrow">New Post</span>
+      <h1>Create a story worth reading.</h1>
+      <p>Write your next article in a calm, beautiful workspace.</p>
+    </div>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="form-group">
+        <label class="form-label" for="title">Title</label>
+        <div class="input-wrapper">
+          {{ form.title(id='title', class_='form-control', placeholder='Your post title') }}
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="body">Content</label>
+        <div class="input-wrapper">
+          {{ form.body(id='body', class_='form-control', rows=10, placeholder='Write your story here...') }}
+        </div>
+      </div>
+      {{ form.submit(class_='btn btn-gradient btn-full') }}
+    </form>
+  </div>
+</section>
+{% endblock %}

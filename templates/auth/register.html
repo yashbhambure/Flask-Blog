@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <span class="eyebrow">Create Account</span>
+      <h1>Join FlaskBlog and start sharing your stories.</h1>
+      <p>Sign up to publish posts, comment, and build your personal profile.</p>
+    </div>
+    <form method="post" autocomplete="off">
+      {{ form.hidden_tag() }}
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          {{ form.username(id='username', class_='form-control', placeholder='Create a username') }}
+        </div>
+        {% if form.username.errors %}
+          <ul class="field-errors">
+            {% for error in form.username.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <div class="input-wrapper">
+          <span class="input-icon">✉️</span>
+          {{ form.email(id='email', class_='form-control', placeholder='you@example.com') }}
+        </div>
+        {% if form.email.errors %}
+          <ul class="field-errors">
+            {% for error in form.email.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          {{ form.password(id='password', class_='form-control', placeholder='Choose a strong password') }}
+        </div>
+        {% if form.password.errors %}
+          <ul class="field-errors">
+            {% for error in form.password.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password2">Confirm Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          {{ form.password2(id='password2', class_='form-control', placeholder='Repeat your password') }}
+        </div>
+        {% if form.password2.errors %}
+          <ul class="field-errors">
+            {% for error in form.password2.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+      {{ form.submit(class_='btn btn-gradient btn-full') }}
+    </form>
+  </div>
+</section>
+{% endblock %}

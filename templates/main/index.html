@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-section">
+  <div class="hero-copy">
+    <span class="eyebrow">Futuristic blog platform</span>
+    <h1 class="hero-title">Share Your Ideas with the World</h1>
+    <p class="hero-subtitle">A modern blogging platform where creativity meets simplicity.</p>
+    <div class="hero-actions">
+      <a href="/posts/create" class="btn btn-gradient">Start Writing</a>
+      <a href="#recent-posts" class="btn btn-secondary">Explore Posts</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-panel">
+      <div class="hero-card">
+        <h3>Fast. Elegant. Thoughtful.</h3>
+        <p>Launch your next story with polished publishing tools, abstract design, and a clean reading experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="posts-section" id="recent-posts">
+  <div class="section-header">
+    <h2>Recent Posts</h2>
+    <p>Discover the latest entries from your community and keep the conversation moving.</p>
+  </div>
+
+  {% if posts.items %}
+    <div class="posts-grid">
+      {% for post in posts.items %}
+      <article class="post-card">
+        <div class="post-meta">{{ post.timestamp.strftime('%Y-%m-%d') }} · <span>{{ post.author.username }}</span></div>
+        <h3><a href="/posts/{{ post.id }}">{{ post.title }}</a></h3>
+        <p>{{ post.body[:200] }}{% if post.body|length > 200 %}...{% endif %}</p>
+        <a href="/posts/{{ post.id }}" class="post-link">Read More</a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <nav aria-label="Page navigation" class="mt-4">
+      <ul class="pagination justify-content-center">
+        {% if posts.has_prev %}
+        <li class="page-item"><a class="page-link" href="?page={{ posts.prev_num }}">Previous</a></li>
+        {% endif %}
+        {% if posts.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ posts.next_num }}">Next</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% else %}
+    <div class="empty-state-card">
+      <div class="badge">✍️</div>
+      <h3>No posts available yet</h3>
+      <p>Create your first article and start sharing your thoughts.</p>
+      <a href="/posts/create" class="btn btn-gradient">Write the first post</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

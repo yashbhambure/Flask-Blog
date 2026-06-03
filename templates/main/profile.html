@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="profile-page">
+  <div class="profile-card">
+    <div class="profile-header">
+      <span class="eyebrow">Profile</span>
+      <h1>{{ user.username }}</h1>
+      <p>{{ user.email }}</p>
+    </div>
+    <div class="section-header">
+      <h2>Published Posts</h2>
+      <p>Explore the articles created by this author.</p>
+    </div>
+    <ul>
+      {% for post in user.posts %}
+      <li><a href="/posts/{{ post.id }}">{{ post.title }}</a></li>
+      {% else %}
+      <li>No posts yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
