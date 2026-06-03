@@ -1,4 +1,4 @@
-# WEEK-8-FLASK-BLOG
+# FLASK BLOG POST WEB APPLICATION
 
 Minimal Flask blog scaffold with authentication, posts, and comments.
 
